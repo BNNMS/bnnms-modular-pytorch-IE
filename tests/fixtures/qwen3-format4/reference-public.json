@@ -1,0 +1,979 @@
+{
+  "acceptance_fixtures": [
+    {
+      "case": "duplicate-json-key",
+      "expected": "reject"
+    },
+    {
+      "case": "unknown-metadata-field",
+      "expected": "reject"
+    },
+    {
+      "case": "unknown-component-type-or-version",
+      "expected": "reject"
+    },
+    {
+      "case": "duplicate-component-id",
+      "expected": "reject"
+    },
+    {
+      "case": "bad-namespace-or-shape-dtype",
+      "expected": "reject"
+    },
+    {
+      "case": "missing-parent",
+      "expected": "reject-transactionally"
+    },
+    {
+      "case": "dependency-cycle",
+      "expected": "reject-transactionally"
+    },
+    {
+      "case": "ambiguous-provider",
+      "expected": "reject-transactionally"
+    },
+    {
+      "case": "second-active-eos",
+      "expected": "reject-transactionally"
+    },
+    {
+      "case": "explicit-eos-replacement",
+      "expected": "replace-with-assistant-residual-retained"
+    },
+    {
+      "case": "qualification-only-change",
+      "expected": "component-and-module-identities-unchanged-package-checksum-may-change"
+    },
+    {
+      "case": "directory-relocation",
+      "expected": "portable-foundation-accepted-legacy-path-identity-rejected-until-validated-migration"
+    },
+    {
+      "case": "legacy-migration",
+      "expected": "source-values-and-local-tensor-fingerprint-identical"
+    },
+    {
+      "case": "active-composition-change",
+      "expected": "identity-changes-and-cache-revision-invalidates"
+    }
+  ],
+  "active_composition_identity_sha256": "a9483cd71865b9df614e0cf5fa35c2cd8068973086d699af074af8a52deed7cb",
+  "arithmetic": {
+    "eos_fp32": {
+      "hidden": [
+        1.0,
+        2.0
+      ],
+      "input_logits": [
+        2.0,
+        5.0,
+        7.0
+      ],
+      "output_logits_fp32": [
+        2.0,
+        16.5,
+        7.0
+      ],
+      "scalar_bias": 0.5,
+      "target_index": 1,
+      "vector": [
+        3.0,
+        4.0
+      ]
+    },
+    "residual_accumulation": {
+      "ascending_module_order": [
+        "alpha",
+        "beta"
+      ],
+      "base": 1.0,
+      "branch_a": 0.00390625,
+      "branch_b": 0.00390625,
+      "dtype": "torch.bfloat16",
+      "sequential_output_dtype_result": 1.0
+    }
+  },
+  "component_identity_sha256": {
+    "assistant_residual": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+    "math_residual": "ce2261437cbb870f15f4dccf7834e8a713bce3a2cd6964ee26d840accd57fada",
+    "termination_corrected_scalar_bias_none": "e8d473e87a6213674de0487bb95a1e8c95c927708ede07b332b01ad51c7f0922"
+  },
+  "contract": "MOD-010C/011 format-4 reference fixtures",
+  "executable_module_identity_sha256": {
+    "assistant_composite": "5cab5a19e59a22f931ef98c1a7fbf3ce7656ef9a18c11fdf624213bc798adf03",
+    "math_migrated_dependency": "8ed7fa18a1cd7274f367be6bfcb73327de9b9f8e6996462fe314135f640c9b7c",
+    "math_newly_authored_dependency": "8f75275adfdee93603b2185ce86a11e618ce7d5f7824b66cd96e9de021205108"
+  },
+  "metadata_examples": {
+    "assistant_composite": {
+      "architecture": "transformers-qwen3",
+      "components": [
+        {
+          "component_id": "assistant_residual",
+          "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+          "component_type": "qwen3.residual_swiglu_collection",
+          "component_type_version": 1,
+          "dependencies": [],
+          "execution": {
+            "accumulation": "ascending_logical_module_id_then_component_id_sequential_output_dtype_add",
+            "activation": "silu",
+            "delta_conversion": "to_projection_output_dtype_before_add",
+            "input_conversion": "to_parameter_dtype",
+            "operation": "D(silu(U(x))*V(x))",
+            "parameter_dtype": "torch.float32",
+            "sites": [
+              {
+                "in_features": 3072,
+                "name": "model.layers.3.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.7.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.11.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.15.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.19.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.23.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.27.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              }
+            ]
+          },
+          "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892",
+          "tensor_namespace": "components.assistant_residual"
+        },
+        {
+          "component_id": "termination",
+          "component_identity_sha256": "e8d473e87a6213674de0487bb95a1e8c95c927708ede07b332b01ad51c7f0922",
+          "component_type": "qwen3.eos_logit_residual",
+          "component_type_version": 1,
+          "dependencies": [
+            {
+              "component_id": "assistant_residual",
+              "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+              "component_type": "qwen3.residual_swiglu_collection",
+              "component_type_version": 1,
+              "legacy_reference": {
+                "legacy_format": "bnnms-qwen3-eos-logit-residual-v1",
+                "legacy_parent_module_id": "assistant",
+                "legacy_reference_type": "parent_module_sha256",
+                "variant": "termination-parent-sha256"
+              },
+              "logical_module_id": "assistant",
+              "reference_kind": "migrated-legacy-v1",
+              "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+            }
+          ],
+          "execution": {
+            "bias_dtype": "torch.float32",
+            "compute_dtype": "torch.float32",
+            "hidden_dtype": "torch.bfloat16",
+            "hidden_source": "Qwen3Model.norm.last_hidden_state",
+            "input_logits_dtype": "torch.bfloat16",
+            "modify_only_target_logit": true,
+            "operation": "F.linear(hidden, vector[None,:], bias[None])",
+            "output_logits_dtype": "torch.float32",
+            "target_token_id": 151645,
+            "vector_dtype": "torch.float32"
+          },
+          "tensor_fingerprint": "a179de3c839bddd65cc712bf53a5a558f80926e3264106d98fbc29e36b1e2aef",
+          "tensor_namespace": "components.termination"
+        }
+      ],
+      "executable_module_identity_sha256": "5cab5a19e59a22f931ef98c1a7fbf3ce7656ef9a18c11fdf624213bc798adf03",
+      "format": 4,
+      "foundation_identity": {
+        "architecture": "transformers-qwen3",
+        "config": {
+          "architectures": [
+            "Qwen3ForCausalLM"
+          ],
+          "attention_bias": false,
+          "attention_dropout": 0.0,
+          "bos_token_id": 151643,
+          "eos_token_id": 151643,
+          "head_dim": 128,
+          "hidden_act": "silu",
+          "hidden_size": 1024,
+          "initializer_range": 0.02,
+          "intermediate_size": 3072,
+          "max_position_embeddings": 32768,
+          "max_window_layers": 28,
+          "model_type": "qwen3",
+          "num_attention_heads": 16,
+          "num_hidden_layers": 28,
+          "num_key_value_heads": 8,
+          "rms_norm_eps": 1e-06,
+          "rope_scaling": null,
+          "rope_theta": 1000000,
+          "sliding_window": null,
+          "tie_word_embeddings": true,
+          "torch_dtype": "bfloat16",
+          "transformers_version": "4.51.0",
+          "use_cache": true,
+          "use_sliding_window": false,
+          "vocab_size": 151936
+        },
+        "config_sha256": "05217ecd064041e53d2da6d6b99883259c15f97624154409b23c70258ee4f99d",
+        "dense_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+        "format": 1,
+        "model_type": "qwen3",
+        "tokenizer_assets": [
+          {
+            "name": "merges.txt",
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+          },
+          {
+            "name": "vocab.json",
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        ],
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+          }
+        ]
+      },
+      "foundation_identity_fingerprint": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4",
+      "kind": "typed-component-container",
+      "logical_module_id": "assistant",
+      "provenance": {
+        "component_sources": [
+          {
+            "component_id": "assistant_residual",
+            "source_format": 1,
+            "source_package_path": "<redacted source path>",
+            "source_package_sha256": "5be24600126fc231ac45f650914ee37cdddace45f5840d5e3f60d2735ae6bba3"
+          },
+          {
+            "component_id": "termination",
+            "source_format": "bnnms-qwen3-eos-logit-residual-v1",
+            "source_package_path": "<redacted source path>",
+            "source_package_sha256": "c64ee92dcb20f1e3bd2a92754e72243162a8d11d6b74787f63fdb9eb747d2185"
+          }
+        ],
+        "migration_tool": "bnnms_modular_training.qwen3_format4",
+        "migration_version": "1",
+        "parent_validations": [
+          {
+            "parent_module_id": "assistant",
+            "source_parent_format": 1,
+            "source_parent_foundation_identity": {
+              "architecture": "transformers-qwen3",
+              "config": {
+                "architectures": [
+                  "Qwen3ForCausalLM"
+                ],
+                "attention_bias": false,
+                "attention_dropout": 0.0,
+                "bos_token_id": 151643,
+                "eos_token_id": 151643,
+                "head_dim": 128,
+                "hidden_act": "silu",
+                "hidden_size": 1024,
+                "initializer_range": 0.02,
+                "intermediate_size": 3072,
+                "max_position_embeddings": 32768,
+                "max_window_layers": 28,
+                "model_type": "qwen3",
+                "num_attention_heads": 16,
+                "num_hidden_layers": 28,
+                "num_key_value_heads": 8,
+                "rms_norm_eps": 1e-06,
+                "rope_scaling": null,
+                "rope_theta": 1000000,
+                "sliding_window": null,
+                "tie_word_embeddings": true,
+                "torch_dtype": "bfloat16",
+                "transformers_version": "4.51.0",
+                "use_cache": true,
+                "use_sliding_window": false,
+                "vocab_size": 151936
+              },
+              "files": {
+                "config.json": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+                "model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+                "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+              },
+              "model_type": "qwen3",
+              "path": "<redacted source path>"
+            },
+            "source_parent_foundation_tensor_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+            "source_parent_package_path": "<redacted source path>",
+            "source_parent_package_sha256": "5be24600126fc231ac45f650914ee37cdddace45f5840d5e3f60d2735ae6bba3",
+            "source_parent_tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+          }
+        ],
+        "source_format": 1,
+        "source_foundation_identity": {
+          "architecture": "transformers-qwen3",
+          "config": {
+            "architectures": [
+              "Qwen3ForCausalLM"
+            ],
+            "attention_bias": false,
+            "attention_dropout": 0.0,
+            "bos_token_id": 151643,
+            "eos_token_id": 151643,
+            "head_dim": 128,
+            "hidden_act": "silu",
+            "hidden_size": 1024,
+            "initializer_range": 0.02,
+            "intermediate_size": 3072,
+            "max_position_embeddings": 32768,
+            "max_window_layers": 28,
+            "model_type": "qwen3",
+            "num_attention_heads": 16,
+            "num_hidden_layers": 28,
+            "num_key_value_heads": 8,
+            "rms_norm_eps": 1e-06,
+            "rope_scaling": null,
+            "rope_theta": 1000000,
+            "sliding_window": null,
+            "tie_word_embeddings": true,
+            "torch_dtype": "bfloat16",
+            "transformers_version": "4.51.0",
+            "use_cache": true,
+            "use_sliding_window": false,
+            "vocab_size": 151936
+          },
+          "files": {
+            "config.json": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+            "model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+            "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+            "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+          },
+          "model_type": "qwen3",
+          "path": "<redacted source path>"
+        },
+        "source_foundation_tensor_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+        "source_package_path": "<redacted source path>",
+        "source_package_sha256": "5be24600126fc231ac45f650914ee37cdddace45f5840d5e3f60d2735ae6bba3",
+        "validated_portable_foundation_identity_fingerprint": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4"
+      },
+      "qualification": {
+        "evaluation_reports": [],
+        "known_limitations": [
+          "B7.7 failed its premature-EOS acceptance criterion."
+        ],
+        "qualified_compositions": [],
+        "qualified_domains": [],
+        "status": "experimental",
+        "training_run": "assistant residual step 800 + B7.7 termination step 300"
+      }
+    },
+    "math_migrated": {
+      "architecture": "transformers-qwen3",
+      "components": [
+        {
+          "component_id": "math_residual",
+          "component_identity_sha256": "ce2261437cbb870f15f4dccf7834e8a713bce3a2cd6964ee26d840accd57fada",
+          "component_type": "qwen3.residual_swiglu_collection",
+          "component_type_version": 1,
+          "dependencies": [
+            {
+              "component_id": "assistant_residual",
+              "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+              "component_type": "qwen3.residual_swiglu_collection",
+              "component_type_version": 1,
+              "legacy_reference": {
+                "legacy_format": 2,
+                "legacy_parent_module_id": "assistant",
+                "legacy_parent_tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892",
+                "variant": "format2-parent"
+              },
+              "logical_module_id": "assistant",
+              "reference_kind": "migrated-legacy-v1",
+              "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+            }
+          ],
+          "execution": {
+            "accumulation": "ascending_logical_module_id_then_component_id_sequential_output_dtype_add",
+            "activation": "silu",
+            "delta_conversion": "to_projection_output_dtype_before_add",
+            "input_conversion": "to_parameter_dtype",
+            "operation": "D(silu(U(x))*V(x))",
+            "parameter_dtype": "torch.float32",
+            "sites": [
+              {
+                "in_features": 3072,
+                "name": "model.layers.3.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.7.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.11.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.15.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.19.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.23.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.27.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              }
+            ]
+          },
+          "tensor_fingerprint": "7960f06fc9bd313da00e635c71d70c879971bc3d5b86412bfffc7c8b8139a7e0",
+          "tensor_namespace": "components.math_residual"
+        }
+      ],
+      "executable_module_identity_sha256": "8ed7fa18a1cd7274f367be6bfcb73327de9b9f8e6996462fe314135f640c9b7c",
+      "format": 4,
+      "foundation_identity": {
+        "architecture": "transformers-qwen3",
+        "config": {
+          "architectures": [
+            "Qwen3ForCausalLM"
+          ],
+          "attention_bias": false,
+          "attention_dropout": 0.0,
+          "bos_token_id": 151643,
+          "eos_token_id": 151643,
+          "head_dim": 128,
+          "hidden_act": "silu",
+          "hidden_size": 1024,
+          "initializer_range": 0.02,
+          "intermediate_size": 3072,
+          "max_position_embeddings": 32768,
+          "max_window_layers": 28,
+          "model_type": "qwen3",
+          "num_attention_heads": 16,
+          "num_hidden_layers": 28,
+          "num_key_value_heads": 8,
+          "rms_norm_eps": 1e-06,
+          "rope_scaling": null,
+          "rope_theta": 1000000,
+          "sliding_window": null,
+          "tie_word_embeddings": true,
+          "torch_dtype": "bfloat16",
+          "transformers_version": "4.51.0",
+          "use_cache": true,
+          "use_sliding_window": false,
+          "vocab_size": 151936
+        },
+        "config_sha256": "05217ecd064041e53d2da6d6b99883259c15f97624154409b23c70258ee4f99d",
+        "dense_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+        "format": 1,
+        "model_type": "qwen3",
+        "tokenizer_assets": [
+          {
+            "name": "merges.txt",
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+          },
+          {
+            "name": "vocab.json",
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        ],
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+          }
+        ]
+      },
+      "foundation_identity_fingerprint": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4",
+      "kind": "typed-component-container",
+      "logical_module_id": "math",
+      "provenance": {
+        "component_sources": [
+          {
+            "component_id": "math_residual",
+            "source_format": 2,
+            "source_package_path": "<redacted source path>",
+            "source_package_sha256": "288e245bf9bde03530f4e01de804c359888a4ef2a9fe034009ac27760d8a381f"
+          }
+        ],
+        "migration_tool": "bnnms_modular_training.qwen3_format4",
+        "migration_version": "1",
+        "parent_validations": [
+          {
+            "parent_module_id": "assistant",
+            "source_parent_format": 1,
+            "source_parent_foundation_identity": {
+              "architecture": "transformers-qwen3",
+              "config": {
+                "architectures": [
+                  "Qwen3ForCausalLM"
+                ],
+                "attention_bias": false,
+                "attention_dropout": 0.0,
+                "bos_token_id": 151643,
+                "eos_token_id": 151643,
+                "head_dim": 128,
+                "hidden_act": "silu",
+                "hidden_size": 1024,
+                "initializer_range": 0.02,
+                "intermediate_size": 3072,
+                "max_position_embeddings": 32768,
+                "max_window_layers": 28,
+                "model_type": "qwen3",
+                "num_attention_heads": 16,
+                "num_hidden_layers": 28,
+                "num_key_value_heads": 8,
+                "rms_norm_eps": 1e-06,
+                "rope_scaling": null,
+                "rope_theta": 1000000,
+                "sliding_window": null,
+                "tie_word_embeddings": true,
+                "torch_dtype": "bfloat16",
+                "transformers_version": "4.51.0",
+                "use_cache": true,
+                "use_sliding_window": false,
+                "vocab_size": 151936
+              },
+              "files": {
+                "config.json": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+                "model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+                "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+              },
+              "model_type": "qwen3",
+              "path": "<redacted source path>"
+            },
+            "source_parent_foundation_tensor_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+            "source_parent_package_path": "<redacted source path>",
+            "source_parent_package_sha256": "5be24600126fc231ac45f650914ee37cdddace45f5840d5e3f60d2735ae6bba3",
+            "source_parent_tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+          }
+        ],
+        "source_format": 2,
+        "source_foundation_identity": {
+          "architecture": "transformers-qwen3",
+          "config": {
+            "architectures": [
+              "Qwen3ForCausalLM"
+            ],
+            "attention_bias": false,
+            "attention_dropout": 0.0,
+            "bos_token_id": 151643,
+            "eos_token_id": 151643,
+            "head_dim": 128,
+            "hidden_act": "silu",
+            "hidden_size": 1024,
+            "initializer_range": 0.02,
+            "intermediate_size": 3072,
+            "max_position_embeddings": 32768,
+            "max_window_layers": 28,
+            "model_type": "qwen3",
+            "num_attention_heads": 16,
+            "num_hidden_layers": 28,
+            "num_key_value_heads": 8,
+            "rms_norm_eps": 1e-06,
+            "rope_scaling": null,
+            "rope_theta": 1000000,
+            "sliding_window": null,
+            "tie_word_embeddings": true,
+            "torch_dtype": "bfloat16",
+            "transformers_version": "4.51.0",
+            "use_cache": true,
+            "use_sliding_window": false,
+            "vocab_size": 151936
+          },
+          "files": {
+            "config.json": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+            "model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+            "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+            "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+          },
+          "model_type": "qwen3",
+          "path": "<redacted source path>"
+        },
+        "source_foundation_tensor_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+        "source_package_path": "<redacted source path>",
+        "source_package_sha256": "288e245bf9bde03530f4e01de804c359888a4ef2a9fe034009ac27760d8a381f",
+        "validated_portable_foundation_identity_fingerprint": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4"
+      },
+      "qualification": {
+        "evaluation_reports": [],
+        "known_limitations": [
+          "Experimental; preserve source qualification record."
+        ],
+        "qualified_compositions": [],
+        "qualified_domains": [
+          "mathematics"
+        ],
+        "status": "experimental",
+        "training_run": "B8.7 mathematics step 1500"
+      }
+    },
+    "math_newly_authored_dependency": {
+      "architecture": "transformers-qwen3",
+      "components": [
+        {
+          "component_id": "math_residual",
+          "component_identity_sha256": "ce2261437cbb870f15f4dccf7834e8a713bce3a2cd6964ee26d840accd57fada",
+          "component_type": "qwen3.residual_swiglu_collection",
+          "component_type_version": 1,
+          "dependencies": [
+            {
+              "component_id": "assistant_residual",
+              "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+              "component_type": "qwen3.residual_swiglu_collection",
+              "component_type_version": 1,
+              "legacy_reference": null,
+              "logical_module_id": "assistant",
+              "reference_kind": "execution-aware-v1",
+              "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+            }
+          ],
+          "execution": {
+            "accumulation": "ascending_logical_module_id_then_component_id_sequential_output_dtype_add",
+            "activation": "silu",
+            "delta_conversion": "to_projection_output_dtype_before_add",
+            "input_conversion": "to_parameter_dtype",
+            "operation": "D(silu(U(x))*V(x))",
+            "parameter_dtype": "torch.float32",
+            "sites": [
+              {
+                "in_features": 3072,
+                "name": "model.layers.3.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.7.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.11.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.15.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.19.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.23.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              },
+              {
+                "in_features": 3072,
+                "name": "model.layers.27.mlp.down_proj",
+                "out_features": 1024,
+                "projection_dtype": "torch.bfloat16",
+                "width": 64
+              }
+            ]
+          },
+          "tensor_fingerprint": "7960f06fc9bd313da00e635c71d70c879971bc3d5b86412bfffc7c8b8139a7e0",
+          "tensor_namespace": "components.math_residual"
+        }
+      ],
+      "executable_module_identity_sha256": "8f75275adfdee93603b2185ce86a11e618ce7d5f7824b66cd96e9de021205108",
+      "format": 4,
+      "foundation_identity": {
+        "architecture": "transformers-qwen3",
+        "config": {
+          "architectures": [
+            "Qwen3ForCausalLM"
+          ],
+          "attention_bias": false,
+          "attention_dropout": 0.0,
+          "bos_token_id": 151643,
+          "eos_token_id": 151643,
+          "head_dim": 128,
+          "hidden_act": "silu",
+          "hidden_size": 1024,
+          "initializer_range": 0.02,
+          "intermediate_size": 3072,
+          "max_position_embeddings": 32768,
+          "max_window_layers": 28,
+          "model_type": "qwen3",
+          "num_attention_heads": 16,
+          "num_hidden_layers": 28,
+          "num_key_value_heads": 8,
+          "rms_norm_eps": 1e-06,
+          "rope_scaling": null,
+          "rope_theta": 1000000,
+          "sliding_window": null,
+          "tie_word_embeddings": true,
+          "torch_dtype": "bfloat16",
+          "transformers_version": "4.51.0",
+          "use_cache": true,
+          "use_sliding_window": false,
+          "vocab_size": 151936
+        },
+        "config_sha256": "05217ecd064041e53d2da6d6b99883259c15f97624154409b23c70258ee4f99d",
+        "dense_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+        "format": 1,
+        "model_type": "qwen3",
+        "tokenizer_assets": [
+          {
+            "name": "merges.txt",
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+          },
+          {
+            "name": "vocab.json",
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        ],
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+          }
+        ]
+      },
+      "foundation_identity_fingerprint": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4",
+      "kind": "typed-component-container",
+      "logical_module_id": "math"
+    }
+  },
+  "portable_foundation_identity": {
+    "architecture": "transformers-qwen3",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151643,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 1024,
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "max_position_embeddings": 32768,
+      "max_window_layers": 28,
+      "model_type": "qwen3",
+      "num_attention_heads": 16,
+      "num_hidden_layers": 28,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": true,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.0",
+      "use_cache": true,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "config_sha256": "05217ecd064041e53d2da6d6b99883259c15f97624154409b23c70258ee4f99d",
+    "dense_fingerprint": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+    "format": 1,
+    "model_type": "qwen3",
+    "tokenizer_assets": [
+      {
+        "name": "merges.txt",
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+      }
+    ]
+  },
+  "portable_foundation_identity_sha256": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4",
+  "tensor_fingerprints": {
+    "assistant_namespace_independent": false,
+    "assistant_residual": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892",
+    "dense": "59b3c212a4086cd7b63df7d54a8e6597971ea802e12b5e03b11e24f4f8fe56f6",
+    "math_residual": "7960f06fc9bd313da00e635c71d70c879971bc3d5b86412bfffc7c8b8139a7e0",
+    "termination": "a179de3c839bddd65cc712bf53a5a558f80926e3264106d98fbc29e36b1e2aef"
+  },
+  "tolerances": {
+    "atol": 0.01,
+    "cached_batching": "opt-in",
+    "rtol": 0.001
+  },
+  "active_composition_identity_fixture": {
+    "input_records": [
+      {
+        "component_id": "assistant_residual",
+        "component_type": "qwen3.residual_swiglu_collection",
+        "component_type_version": 1,
+        "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+        "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892",
+        "dependencies": [],
+        "logical_module_id": "assistant"
+      },
+      {
+        "component_id": "termination",
+        "component_type": "qwen3.eos_logit_residual",
+        "component_type_version": 1,
+        "component_identity_sha256": "e8d473e87a6213674de0487bb95a1e8c95c927708ede07b332b01ad51c7f0922",
+        "tensor_fingerprint": "a179de3c839bddd65cc712bf53a5a558f80926e3264106d98fbc29e36b1e2aef",
+        "dependencies": [
+          {
+            "component_id": "assistant_residual",
+            "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+            "component_type": "qwen3.residual_swiglu_collection",
+            "component_type_version": 1,
+            "legacy_reference": {
+              "legacy_format": "bnnms-qwen3-eos-logit-residual-v1",
+              "legacy_parent_module_id": "assistant",
+              "legacy_reference_type": "parent_module_sha256",
+              "variant": "termination-parent-sha256"
+            },
+            "logical_module_id": "assistant",
+            "reference_kind": "migrated-legacy-v1",
+            "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+          }
+        ],
+        "logical_module_id": "assistant"
+      }
+    ],
+    "canonical_preimage": {
+      "identity_format": 1,
+      "architecture": "transformers-qwen3",
+      "foundation_identity_fingerprint": "46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4",
+      "components": [
+        {
+          "logical_module_id": "assistant",
+          "component_id": "assistant_residual",
+          "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+          "dependencies": []
+        },
+        {
+          "logical_module_id": "assistant",
+          "component_id": "termination",
+          "component_identity_sha256": "e8d473e87a6213674de0487bb95a1e8c95c927708ede07b332b01ad51c7f0922",
+          "dependencies": [
+            {
+              "logical_module_id": "assistant",
+              "component_id": "assistant_residual",
+              "component_type": "qwen3.residual_swiglu_collection",
+              "component_type_version": 1,
+              "reference_kind": "migrated-legacy-v1",
+              "component_identity_sha256": "1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc",
+              "tensor_fingerprint": "fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892"
+            }
+          ]
+        }
+      ]
+    },
+    "canonical_preimage_json": "{\"architecture\":\"transformers-qwen3\",\"components\":[{\"component_id\":\"assistant_residual\",\"component_identity_sha256\":\"1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc\",\"dependencies\":[],\"logical_module_id\":\"assistant\"},{\"component_id\":\"termination\",\"component_identity_sha256\":\"e8d473e87a6213674de0487bb95a1e8c95c927708ede07b332b01ad51c7f0922\",\"dependencies\":[{\"component_id\":\"assistant_residual\",\"component_identity_sha256\":\"1218711d9adf7e9e2a307d2ad5bf9879ac8e80ad3fb68d122ed748165ff177fc\",\"component_type\":\"qwen3.residual_swiglu_collection\",\"component_type_version\":1,\"logical_module_id\":\"assistant\",\"reference_kind\":\"migrated-legacy-v1\",\"tensor_fingerprint\":\"fe5a104a789b1ac2275cc8036181717acae073d45a10e5d5d034c8630813f892\"}],\"logical_module_id\":\"assistant\"}],\"foundation_identity_fingerprint\":\"46711486d7bd36d6460726997814fc8741458b07f760ccd4131d46e0531388f4\",\"identity_format\":1}",
+    "expected_sha256": "a9483cd71865b9df614e0cf5fa35c2cd8068973086d699af074af8a52deed7cb"
+  }
+}

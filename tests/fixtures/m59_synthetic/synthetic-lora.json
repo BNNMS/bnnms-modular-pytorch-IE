@@ -1,0 +1,154 @@
+{
+  "architecture": {
+    "config": {
+      "heads": 4,
+      "hidden_width": 224,
+      "layers": 3,
+      "max_seq_len": 96,
+      "vocab_size": 467,
+      "width": 112
+    },
+    "id": "bnnms-decoder-v1"
+  },
+  "base_sha256": "6288d75bc26995e325c90f520061fc55bb58dc1973a6af40314c03b35827d3c3",
+  "cache_policy": "invalidate-on-active-change",
+  "dependencies": [],
+  "execution": "single-active",
+  "hook_contract_version": 1,
+  "hyperparameters": {
+    "alpha": 6.0,
+    "rank": 6
+  },
+  "module_id": "synthetic-lora",
+  "module_type": "lora",
+  "module_version": 1,
+  "parameters": {
+    "blocks.0.attention.out_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.0.attention.out_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.0.attention.q_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.0.attention.q_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.0.attention.v_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.0.attention.v_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.1.attention.out_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.1.attention.out_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.1.attention.q_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.1.attention.q_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.1.attention.v_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.1.attention.v_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.2.attention.out_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.2.attention.out_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.2.attention.q_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.2.attention.q_proj.B.weight": [
+      112,
+      6
+    ],
+    "blocks.2.attention.v_proj.A.weight": [
+      6,
+      112
+    ],
+    "blocks.2.attention.v_proj.B.weight": [
+      112,
+      6
+    ]
+  },
+  "schema_version": 1,
+  "sites": [
+    {
+      "id": "blocks.0.attention.q_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.0.attention.v_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.0.attention.out_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.1.attention.q_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.1.attention.v_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.1.attention.out_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.2.attention.q_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.2.attention.v_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    },
+    {
+      "id": "blocks.2.attention.out_proj",
+      "input_dim": 112,
+      "output_dim": 112
+    }
+  ],
+  "tokenizer_sha256": "579176d5c1c6c091eaae6b62c011bf3bb78313004ee167ac14669b5058154531",
+  "weights": {
+    "dtype": "float32",
+    "format": "safetensors",
+    "path": "synthetic-lora.safetensors",
+    "sha256": "acabb54ec0c80d15fb99f5cec16a3a2e532f6552fce9d6d568c98cd44943ca73"
+  }
+}

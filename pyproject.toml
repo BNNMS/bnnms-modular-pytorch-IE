@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bananamilkshakes"
+version = "0.1.0a1"
+description = "A PyTorch inference engine for the BananaMilkShakes foundation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = ["Development Status :: 3 - Alpha"]
+dependencies = ["torch>=2.6", "safetensors>=0.4"]
+
+[project.scripts]
+bnnms-ie = "bananamilkshakes.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "httpx>=0.27,<1"]
+bitnet = ["transformers @ git+https://github.com/huggingface/transformers.git@d21298b52471723a64d23b607bcf586783b73c6f"]
+qwen = ["transformers>=4.51.0,<6.0"]
+serving = ["starlette>=0.40,<2", "uvicorn>=0.30,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/bananamilkshakes/docs" = ["docs/qwen3-format4-normative.md"]
+"share/bananamilkshakes/tests/fixtures/qwen3-format4" = [
+  "tests/fixtures/qwen3-format4/reference-public.json",
+  "tests/fixtures/qwen3-format4/reference-public.json.sha256",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+src = ["src"]
+extend-exclude = [".cache", "reference/bmte_foundation/training_model.py", "reference/bmte_residual_v1/training_modules.py", "reference/bmte_lora_v1/training_lora.py"]
+target-version = "py311"

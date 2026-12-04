@@ -1,0 +1,7 @@
+Copyright 2026 BNNMS.
+
+The source distribution includes the BNNMS-approved Qwen3 format-4 normative specification at docs/qwen3-format4-normative.md; the wheel installs it under share/bananamilkshakes/docs/. It is a sanitized public copy of the training-side normative contract; the source SHA-256 is e2314e0af2085f7150d0e025dcf9649e4575388b0961dcb8d3bd720663843847. The source repository URL will be added when available. The sanitized identity fixture is tests/fixtures/qwen3-format4/reference-public.json in the source distribution and share/bananamilkshakes/tests/fixtures/qwen3-format4/ in the wheel; its SHA-256 is recorded in its sidecar.
+
+Apache-2.0 applies to BNNMS-owned IE source as approved by BNNMS. Redistribution approval for the format-4 specification and fixture does not by itself assert that they are owned by BNNMS or grant rights beyond the approval and applicable third-party permissions.
+
+The Python dependencies listed in pyproject.toml are installed separately and are not bundled in the BNNMS wheel. Their respective licenses and notices remain with their distributions. No production foundation weights or trained module checkpoints are included. The source distribution contains small synthetic test tensors; the wheel contains no Safetensors files.

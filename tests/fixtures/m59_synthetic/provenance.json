@@ -1,0 +1,34 @@
+{
+  "architecture": "bnnms-decoder-v1",
+  "artifacts": {
+    "generate_fixture.py": "690cfa9de6cef6049a39866380e95948132fc1f915431dda8fbb1859312b4a48",
+    "reference_oracle.py": "2b9bb5a5f6e989fd7b2e3e6c47543aa97062a7a4d346bdfd3ff45b5a48d8d702",
+    "synthetic-foundation-logits.safetensors": "de7ac1462a6b4a6128600b81a69f41502031213e9147dfcc701d9a4d02e51b2d",
+    "synthetic-foundation.safetensors": "1d09334ee7c6f8ac64652b1c27080990ecaf364872ee99c40ea27107e448a6bf",
+    "synthetic-lora-logits.safetensors": "761607e5447726a368d0979db60af83f56824263245a87ac7007a81d3b371f2d",
+    "synthetic-lora.json": "b156456f2cd0a72d3abe72f4f309195c1384e6260a3fa26e71c54f65ca8ade03",
+    "synthetic-lora.safetensors": "acabb54ec0c80d15fb99f5cec16a3a2e532f6552fce9d6d568c98cd44943ca73",
+    "synthetic-residual-logits.safetensors": "5ed3626bde74a15affcbe4cb4c8f12a2b05ea44b397553fe4bbb64c76200c06e",
+    "synthetic-residual.module.json": "84d057ab27e23d5e68ae2dbcc326c7b85a3d1cd84f5f11cb331802649b91afc8",
+    "synthetic-residual.safetensors": "a97ce0aaba66d794b9fb5ff8dae0a5e18820d5cb4155988c020fef7866b95d41",
+    "synthetic-tokenizer.json": "579176d5c1c6c091eaae6b62c011bf3bb78313004ee167ac14669b5058154531"
+  },
+  "config": {
+    "heads": 4,
+    "hidden_width": 224,
+    "layers": 3,
+    "max_seq_len": 96,
+    "vocab_size": 467,
+    "width": 112
+  },
+  "foundation_tensor_fingerprint": "6288d75bc26995e325c90f520061fc55bb58dc1973a6af40314c03b35827d3c3",
+  "generator": "generate_fixture.py",
+  "generator_sha256": "690cfa9de6cef6049a39866380e95948132fc1f915431dda8fbb1859312b4a48",
+  "oracle": "reference_oracle.py",
+  "oracle_description": "independent functional reference implementation in this fixture directory",
+  "oracle_sha256": "2b9bb5a5f6e989fd7b2e3e6c47543aa97062a7a4d346bdfd3ff45b5a48d8d702",
+  "purpose": "synthetic test-only data; not trained, copied, or derived from a production checkpoint",
+  "seed": 260501,
+  "tokenizer_sha256": "579176d5c1c6c091eaae6b62c011bf3bb78313004ee167ac14669b5058154531",
+  "torch_version": "2.14.1"
+}

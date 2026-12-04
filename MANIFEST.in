@@ -1,0 +1,22 @@
+include README.md CHANGELOG.md pyproject.toml LICENSE NOTICE
+recursive-include src *.py
+recursive-include scripts *.py
+exclude scripts/qualify_qwen3_discovery.py
+exclude scripts/qualify_qwen3_portable.py
+exclude scripts/qualify_qwen3_inference.py
+recursive-include tests *.py
+recursive-include tests/fixtures/m59_synthetic *.py *.json *.safetensors
+include tests/fixtures/qwen3-format4/reference-public.json
+include tests/fixtures/qwen3-format4/reference-public.json.sha256
+include docs/unified-cli.md docs/qwen3-inference.md docs/qwen3-serving.md
+include docs/qwen3-format4-normative.md docs/bitnet.md docs/windows.md
+include docs/testing-fixtures.md
+include docs/dependency-inventory.md docs/dependency-sbom.spdx.json
+recursive-include native *.cpp *.hpp
+prune reference
+prune benchmark-results
+prune build
+prune dist
+prune .venv
+prune .cache
+global-exclude *.py[cod]
