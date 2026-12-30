@@ -1694,6 +1694,8 @@ def _request_values(body: dict, mode: str, server: _Server):
         "modules",
         "components",
     }
+    if mode == "chat":
+        allowed.add("chat_template_kwargs")
     allowed.add("messages" if mode == "chat" else "prompt")
     unsupported = set(body) - allowed
     if unsupported:
@@ -1806,9 +1808,26 @@ def _request_values(body: dict, mode: str, server: _Server):
                 raise APIError(400, "message name must be a string")
             if not isinstance(message.get("content"), str):
                 raise APIError(400, "Only text message content is supported")
+        template_kwargs = body.get("chat_template_kwargs", {})
+        if not isinstance(template_kwargs, dict) or set(template_kwargs) - {
+            "enable_thinking"
+        }:
+            raise APIError(
+                400, "Only chat_template_kwargs.enable_thinking is supported"
+            )
+        if "enable_thinking" in template_kwargs and type(
+            template_kwargs["enable_thinking"]
+        ) is not bool:
+            raise APIError(
+                400, "chat_template_kwargs.enable_thinking must be a boolean"
+            )
         try:
             encoded = tokenizer.apply_chat_template(
-                messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
+                messages,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_tensors="pt",
+                **template_kwargs,
             )
             ids = (
                 encoded[0].tolist()

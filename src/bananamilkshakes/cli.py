@@ -112,7 +112,7 @@ def _check_duplicates(argv: list[str]):
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="bnnms-ie", description=__doc__)
     parser.add_argument("model", nargs="?", help="local model directory")
-    parser.add_argument("--version", action="version", version="bnnms-ie 0.1.0a1")
+    parser.add_argument("--version", action="version", version="bnnms-ie 0.1.0a2")
     serve = parser.add_mutually_exclusive_group()
     serve.add_argument(
         "--serve", action="store_true", default=None, help="run HTTP server"
@@ -141,6 +141,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--components",
         help="comma-separated exact format-4 selectors LOGICAL/COMPONENT; use --module-ask for interactive selection",
+    )
+    parser.add_argument(
+        "--no-thinking",
+        action="store_true",
+        help="disable thinking mode in chat templates (passes enable_thinking=False)",
     )
     parser.add_argument(
         "--legacy-module-id", action="append", default=[], metavar="ID=PATH"
@@ -472,6 +477,8 @@ def _run_chat(model: Path, values, args) -> int:
         raise ValueError(
             "--module-ask cannot be combined with configured [modules].paths"
         )
+    if args.no_thinking:
+        argv.append("--no-thinking")
     if args.module_ask and args.components is not None:
         raise ValueError("--module-ask and --components are mutually exclusive")
     if components and active and all(module_id in paths for module_id in active):
@@ -587,6 +594,10 @@ def _run_server(model: Path, values, args) -> int:
         )
     if args.module_ask and selected_components:
         raise ValueError("--module-ask and --components are mutually exclusive")
+    if args.no_thinking:
+        raise ValueError(
+            "--no-thinking applies to interactive chat; use chat_template_kwargs.enable_thinking=false on server requests"
+        )
     if selected_components and active and modules:
         raise ValueError(
             "Format-4 component discovery cannot be combined with explicit [modules].paths startup"

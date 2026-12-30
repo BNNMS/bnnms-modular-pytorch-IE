@@ -355,3 +355,46 @@ def test_discovered_dependent_requires_active_exact_parent_without_state_change(
     assert session.composition_revision == revision
     assert session.conversation_tokens == (4, 5)
     session.close()
+
+
+def test_interactive_no_thinking_reaches_initial_and_subsequent_turns():
+    from bananamilkshakes.qwen3_cli import build_parser, interactive
+
+    seen = []
+
+    class FakeSession:
+        device = torch.device("cpu")
+        active_modules = ()
+        active_components = ()
+        context_limit = 64
+        _tokenizer = type(
+            "Tok", (), {"decode": lambda self, ids, **kw: ""}
+        )()
+
+        def __init__(self):
+            self.conversation_tokens = ()
+
+        def generate_chat(self, messages, **kwargs):
+            seen.append(("generate_chat", kwargs))
+            self.conversation_tokens = (1, 2, 3)
+
+        def continue_chat(self, message, **kwargs):
+            seen.append(("continue_chat", kwargs))
+            self.conversation_tokens = (1, 2, 3, 4, 5)
+
+    for flag, expected in (([], None), (["--no-thinking"], False)):
+        seen.clear()
+        args = build_parser().parse_args(["--model", "m", *flag])
+        turns = iter(["first", "second", "/exit"])
+        interactive(
+            FakeSession(),
+            args,
+            input_fn=lambda _, it=turns: next(it),
+            out=lambda _: None,
+        )
+        assert [name for name, _ in seen] == ["generate_chat", "continue_chat"]
+        for _, kwargs in seen:
+            if expected is None:
+                assert "enable_thinking" not in kwargs
+            else:
+                assert kwargs["enable_thinking"] is False

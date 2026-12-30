@@ -39,6 +39,8 @@ uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e .
 | `--modules-assistant,math` | `--modules assistant,math` | Select this exact discovered module set |
 | `--modules-` | `--modules ""` | Explicitly select foundation only |
 | `--module-ask` | `--module-ask` | Discover and interactively select modules |
+| — | `--components LOGICAL/COMPONENT[,...]` | Select exact discovered format-4 component selectors (cannot combine with `--module-ask` or explicit `[modules].paths`) |
+| — | `--no-thinking` | Pass `enable_thinking=False` to the local chat template on initial and subsequent interactive turns (server uses `chat_template_kwargs.enable_thinking`) |
 | `--verbose` | `--verbose` | Enable debug logging |
 | — | `--max-new-tokens N` | Set the generation limit |
 | — | `--host HOST` | Set server host; remote bind requires runtime authorization |

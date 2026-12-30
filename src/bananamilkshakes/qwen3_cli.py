@@ -74,6 +74,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="recompute the full history for each token (default)",
     )
+    parser.add_argument(
+        "--no-thinking",
+        action="store_true",
+        help="disable thinking tags in chat templates (passes enable_thinking=False)",
+    )
     return parser
 
 
@@ -574,6 +579,8 @@ def interactive(
         "top_p": args.top_p,
         "on_token": lambda token_id: streamer.put(torch.tensor([token_id])),
     }
+    if getattr(args, "no_thinking", False):
+        options["enable_thinking"] = False
     if args.cached:
         out(
             "Warning: cached continuation is not qualified; using it by explicit request."

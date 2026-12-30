@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bananamilkshakes"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "A PyTorch inference engine for the BananaMilkShakes foundation"
 readme = "README.md"
 requires-python = ">=3.11"

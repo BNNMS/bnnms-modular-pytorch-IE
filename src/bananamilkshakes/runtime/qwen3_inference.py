@@ -817,8 +817,32 @@ class Qwen3InferenceSession:
                         [generated], dtype=torch.long, device=self._device
                     )
 
+    def _render_chat_prompt(
+        self, messages, *, enable_thinking: bool | None = None
+    ) -> Tensor:
+        if enable_thinking is not None and type(enable_thinking) is not bool:
+            raise ValueError("enable_thinking must be a boolean or None")
+        kwargs = {}
+        if enable_thinking is not None:
+            kwargs["enable_thinking"] = enable_thinking
+        encoded = self._tokenizer.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+            **kwargs,
+        )
+        if not isinstance(encoded, Tensor):
+            encoded = encoded["input_ids"]
+        return encoded
+
     def generate_chat(
-        self, messages, *, max_new_tokens: int = 32, **generation_options
+        self,
+        messages,
+        *,
+        max_new_tokens: int = 32,
+        enable_thinking: bool | None = None,
+        **generation_options,
     ) -> Tensor:
         with self._operation():
             if self._tokenizer is None:
@@ -827,14 +851,9 @@ class Qwen3InferenceSession:
                 raise RuntimeError(
                     "Use continue_chat or continue_with for an existing conversation"
                 )
-            encoded = self._tokenizer.apply_chat_template(
-                messages,
-                tokenize=True,
-                add_generation_prompt=True,
-                return_tensors="pt",
+            encoded = self._render_chat_prompt(
+                messages, enable_thinking=enable_thinking
             )
-            if not isinstance(encoded, Tensor):
-                encoded = encoded["input_ids"]
             return self.generate(
                 encoded, max_new_tokens=max_new_tokens, **generation_options
             )
@@ -859,7 +878,12 @@ class Qwen3InferenceSession:
             )
 
     def continue_chat(
-        self, message: dict[str, str], *, max_new_tokens: int = 32, **generation_options
+        self,
+        message: dict[str, str],
+        *,
+        max_new_tokens: int = 32,
+        enable_thinking: bool | None = None,
+        **generation_options,
     ) -> Tensor:
         with self._operation():
             if type(max_new_tokens) is not int or max_new_tokens < 0:
@@ -872,14 +896,9 @@ class Qwen3InferenceSession:
                 or not isinstance(message.get("content"), str)
             ):
                 raise ValueError("continue_chat expects one user message")
-            encoded = self._tokenizer.apply_chat_template(
-                [message],
-                tokenize=True,
-                add_generation_prompt=True,
-                return_tensors="pt",
+            encoded = self._render_chat_prompt(
+                [message], enable_thinking=enable_thinking
             )
-            if not isinstance(encoded, Tensor):
-                encoded = encoded["input_ids"]
             use_cache = generation_options.get("use_cache", False)
             temperature = generation_options.get("temperature", 0.0)
             top_p = generation_options.get("top_p", 1.0)

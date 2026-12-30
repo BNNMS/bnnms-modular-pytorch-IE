@@ -311,3 +311,20 @@ def test_server_forwards_legacy_and_duplicate_discovery_mappings(tmp_path, monke
     assert config.resolved_modules == {
         "assistant": str(tmp_path / "modules/assistant-v3.safetensors")
     }
+
+
+def test_no_thinking_forwarded_to_chat_and_rejected_for_server(tmp_path, monkeypatch):
+    from bananamilkshakes import qwen3_cli
+
+    captured = {}
+    monkeypatch.setattr(qwen3_cli, "main", lambda argv: captured.setdefault("argv", argv) and 0)
+    args = _args(tmp_path, "--cpu", "--no-thinking")
+    values = cli._effective({}, args)
+    values["inference.context_size"] = cli.Setting(64, "test")
+    assert cli._run_chat(tmp_path, values, args) == 0
+    assert "--no-thinking" in captured["argv"]
+
+    server_args = _args(tmp_path, "--serve", "--no-thinking")
+    server_values = cli._effective({}, server_args)
+    with pytest.raises(ValueError, match="interactive chat"):
+        cli._run_server(tmp_path, server_values, server_args)

@@ -231,8 +231,8 @@ conversation token IDs are replayed before cached generation resumes.
 Discover packages at startup and select an exact component:
 
 ```bash
- \
- \
+.venv/bin/python scripts/run_qwen3.py --model /path/to/Qwen3-0.6B \
+  --discover-modules \
   --select-component termination_b7_7/termination
 ```
 
